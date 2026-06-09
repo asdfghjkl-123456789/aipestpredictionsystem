@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - AI Pest Risk Intelligence System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    border-bottom:2px solid #00f2fe;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#00f2fe;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f2fe;
+}
+
+.auth-btn{
+    padding:8px 15px;
+    border-radius:20px;
+    border:2px solid #00f2fe;
+}
+
+.auth-btn:hover{
+    background:#00f2fe;
+    color:black;
+}
+
+/* PROFILE MENU */
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.profile-menu {
+    margin-left: auto; /* pushes icon to the extreme right */
+}
+
+.profile-icon{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid #00f2fe;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:#1b2c34;
+border:1px solid #00f2fe;
+border-radius:10px;
+padding:10px;
+width:160px;
+text-align:center;
+}
+
+.dropdown p{
+margin-bottom:10px;
+color:#00f2fe;
+font-weight:600;
+}
+
+.dropdown button{
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#00f2fe;
+color:black;
+cursor:pointer;
+}
+
+/* SECTION */
+.section{
+    padding:60px 8%;
+}
+
+.about-card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    border:2px solid #00f2fe;
+    margin-bottom:40px;
+}
+
+.about-card h2{
+    color:#00f2fe;
+    margin-bottom:20px;
+}
+
+.about-card p{
+    margin-bottom:15px;
+    line-height:1.8;
+    color:#ddd;
+    text-align:justify;
+}
+
+/* FOOTER */
+footer{
+    background:#0b0c10;
+    padding:30px 8%;
+    text-align:center;
+    border-top:2px solid #00f2fe;
+    margin-top:60px;
+}
+
+footer p{
+    color:#aaa;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 AI Pest Risk</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="analytics.html">Analytics</a>
+        
+<a href="weather.html">Weather</a>
+        <a href="model.html">Model Info</a>
+        <a href="about.html">About</a>
+
+        <!-- PROFILE -->
+        <div id="userProfile" class="profile-menu" style="display:none;">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            class="profile-icon"
+            onclick="toggleMenu()">
+
+            <div id="dropdownMenu" class="dropdown">
+                <p id="usernameDisplay"></p>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+    </nav>
+</header>
+
+<div class="section">
+
+<div class="about-card">
+<h2>🌍 About the AI Pest Risk Intelligence System</h2>
+<p>
+The AI Pest Risk Intelligence System is a web-based machine learning application developed to assist farmers, researchers, and agricultural planners in predicting potential pest outbreaks based on environmental conditions. Agriculture remains one of the most critical sectors worldwide, and pest infestations are among the leading causes of crop loss. Traditional pest monitoring methods are often reactive and depend heavily on manual field inspection. This system aims to shift that approach from reactive detection to proactive prediction.
+</p>
+
+<p>
+By integrating real-time weather data with predictive analytics, the platform enables users to evaluate environmental conditions that influence pest growth and infestation cycles. Using latitude and longitude inputs, the system retrieves location-specific weather parameters and processes them through a trained machine learning model to classify pest risk levels.
+</p>
+</div>
+
+<div class="about-card">
+<h2>🤖 Technology Behind the System</h2>
+<p>
+This platform is built using modern web technologies including HTML5, CSS3, and JavaScript for the frontend interface, while Flask serves as the backend framework to handle API communication and model integration. The machine learning component processes environmental features such as temperature, humidity, rainfall, wind speed, surface pressure, dew point, and solar radiation to determine risk probabilities.
+</p>
+
+<p>
+The NASA POWER API is integrated to provide accurate and reliable historical and near real-time weather data. The system dynamically retrieves the latest environmental conditions and presents them in both textual and graphical formats to enhance user understanding.
+</p>
+</div>
+
+<div class="about-card">
+<h2>📊 Key Features of the Website</h2>
+<p>
+The website provides multiple dedicated sections including a dashboard for prediction, an analytics page for graphical insights, a weather page for advanced meteorological analysis, and a model information page explaining the prediction methodology. The analytics section visualizes weather trends and environmental variations, enabling users to better interpret patterns that contribute to pest risk.
+</p>
+
+<p>
+The system also includes user authentication features such as login and signup pages to support personalized experiences and potential data storage extensions. The design follows a consistent dark-themed modern dashboard layout, ensuring professional presentation and smooth user interaction.
+</p>
+</div>
+
+<div class="about-card">
+<h2>🎯 Objectives and Benefits</h2>
+<p>
+The primary objective of this system is to reduce crop losses through early pest risk prediction. By analyzing weather patterns and environmental trends, the platform empowers users to take preventive actions such as adjusting irrigation schedules, applying controlled pesticide treatments, or monitoring crop fields more closely during high-risk periods.
+</p>
+
+<p>
+This approach supports data-driven agricultural decisions, promotes sustainable farming practices, and reduces unnecessary pesticide usage. Ultimately, the system contributes to improved crop productivity, economic savings, and environmentally responsible farming methods.
+</p>
+</div>
+
+<div class="about-card">
+<h2>🚀 Future Enhancements</h2>
+<p>
+Future developments may include real-time IoT sensor integration, historical trend comparison across seasons, multi-location analysis, downloadable prediction reports, and enhanced visualization dashboards. With further model training and larger datasets, prediction accuracy can be continuously improved to provide even more reliable agricultural intelligence.
+</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 AI Pest Risk Intelligence System | Machine Learning-Based Agricultural Forecasting Platform</p>
+</footer>
+
+<script>
+
+// Show icon if logged in
+function checkLogin() {
+    const raw = localStorage.getItem("loggedInUser");
+
+    if (raw) {
+        const user = JSON.parse(raw);
+
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("signupBtn").style.display = "none";
+
+        document.getElementById("userProfile").style.display = "block";
+
+        document.getElementById("usernameDisplay").innerText =
+            "👤 " + (user.fullname || user.email);
+    }
+}
+
+// Toggle dropdown
+function toggleMenu() {
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+// Close dropdown
+document.addEventListener("click", function(e) {
+    const profile = document.getElementById("userProfile");
+    if (profile && !profile.contains(e.target)) {
+        document.getElementById("dropdownMenu").style.display = "none";
+    }
+});
+
+// Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location = "login.html";
+}
+
+// Run
+checkLogin();
+
+</script>
+
+</body>
+</html>

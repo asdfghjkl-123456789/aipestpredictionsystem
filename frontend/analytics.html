@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics - AI Pest Risk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Header */
+header {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid #00f2fe;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #00f2fe;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #00f2fe;
+}
+
+/* Section */
+.section {
+    padding: 60px 8%;
+}
+
+/* Card */
+.analytics-card {
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #00f2fe;
+}
+
+/* Footer */
+footer {
+    background: #0b0c10;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 2px solid #00f2fe;
+    margin-top: 80px;
+}
+.profile-menu{
+position:relative;
+margin-left:15px;
+}
+
+.profile-icon{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid #00f2fe;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:#1b2c34;
+border:1px solid #00f2fe;
+border-radius:10px;
+padding:10px;
+width:160px;
+text-align:center;
+}
+
+.dropdown p{
+margin-bottom:10px;
+color:#00f2fe;
+font-weight:600;
+}
+
+#weatherChart {
+    max-height: 400px;
+    width: 100%;
+}
+.dropdown button{
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#00f2fe;
+color:black;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+   <div class="logo">🌾 AI Pest Risk</div>
+
+<nav class="nav-menu">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="analytics.html">Analytics</a>
+
+<a href="weather.html">Weather</a>
+<a href="model.html">Model Info</a>
+<a href="about.html">About</a>
+
+
+<!-- USER PROFILE -->
+<div id="userProfile" class="profile-menu" style="display:none;">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="profile-icon"
+onclick="toggleMenu()">
+
+<div id="dropdownMenu" class="dropdown">
+
+<p id="usernameDisplay"></p>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+<div class="section">
+
+<div class="analytics-card">
+    <h2 style="color:#00f2fe;">Weather Analytics Graph</h2>
+    <canvas id="weatherChart"></canvas>
+
+    <hr style="margin:30px 0;border:1px solid #00f2fe;">
+
+    <h2 style="color:#00f2fe;">Location Details</h2>
+    <div id="locationDetails"></div>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 AI Pest Risk Intelligence System</p>
+</footer>
+
+<script>
+
+const storedData = localStorage.getItem("pestPredictionData");
+
+if(storedData){
+    
+
+    const data = JSON.parse(storedData);
+
+    const ctx = document.getElementById('weatherChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Temperature', 'Humidity', 'Rainfall', 'Solar Radiation'],
+            datasets: [{
+                label: 'Weather Parameters',
+                data: [
+                    data.weather_used.temperature,
+                    data.weather_used.humidity,
+                    data.weather_used.rainfall,
+                    data.weather_used.solar_radiation
+                ],
+                backgroundColor: [
+                    '#00f2fe',
+                    '#a18cd1',
+                    '#4facfe',
+                    '#43e97b'
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { labels: { color: 'white' } }
+            },
+            scales: {
+                x: { ticks: { color: 'white' } },
+                y: { beginAtZero: true, ticks: { color: 'white' } }
+            }
+        }
+    });
+
+    document.getElementById("locationDetails").innerHTML = `
+        <p><strong>Latitude:</strong> ${data.location.latitude}</p>
+        <p><strong>Longitude:</strong> ${data.location.longitude}</p>
+        <p><strong>Address:</strong> ${data.location.name}</p>
+        <p><strong>Risk Level:</strong> ${data.risk_level}</p>
+        <p><strong>Confidence:</strong> ${(data.confidence * 100).toFixed(2)}%</p>
+    `;
+
+} else {
+    document.getElementById("locationDetails").innerHTML =
+        "<p>No prediction data found. Please run prediction from Dashboard.</p>";
+}
+async function checkLogin(){
+
+const res = await fetch(fetch("https://aipestprediction.onrender.com/login"),{
+credentials:"include"
+})
+
+const data = await res.json()
+
+if(data.logged_in){
+
+document.getElementById("loginBtn").style.display="none"
+document.getElementById("signupBtn").style.display="none"
+
+document.getElementById("userProfile").style.display="block"
+
+document.getElementById("usernameDisplay").innerText =
+"👤 " + data.user
+
+}
+
+}
+
+checkLogin()
+
+
+function toggleMenu(){
+
+const menu = document.getElementById("dropdownMenu")
+
+menu.style.display =
+menu.style.display === "block" ? "none" : "block"
+
+}
+
+
+async function logout(){
+
+await fetch("https://aipestprediction.onrender.com/logout",{
+credentials:"include"
+})
+
+window.location="login.html"
+
+}
+
+fetch("https://aipestprediction.onrender.com/check-login", {
+    credentials: "include"
+})
+.then(res => res.json())
+.then(data => {
+
+    const nav = document.getElementById("navbar")
+
+    if (data.logged_in) {
+        nav.innerHTML += `
+            <span style="margin-left:15px;">👤 ${data.email}</span>
+            <a href="#" onclick="logout()">Logout</a>
+        `
+    } else {
+        nav.innerHTML += `
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        `
+    }
+
+})
+
+function logout(){
+    fetch("https://aipestprediction.onrender.com/logout", {
+        credentials:"include"
+    })
+    .then(()=>location.reload())
+}
+
+</script>
+
+</body>
+</html>

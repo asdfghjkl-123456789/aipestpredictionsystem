@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Data - AI Pest Risk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    border-bottom:2px solid #00f2fe;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#00f2fe;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 12px;
+}
+
+nav a:hover{
+    color:#00f2fe;
+}
+
+.auth-btn{
+    padding:8px 15px;
+    border-radius:20px;
+    border:2px solid #00f2fe;
+}
+
+/* SECTION */
+.section{
+    padding:60px 8%;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    border:2px solid #00f2fe;
+}
+
+input,select{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+button{
+    padding:10px 20px;
+    border-radius:20px;
+    border:none;
+    background:linear-gradient(135deg,#00f2fe,#a18cd1);
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+canvas{
+    margin-top:40px;
+}
+
+/* FOOTER */
+footer{
+    background:#0b0c10;
+    padding:30px 8%;
+    text-align:center;
+    border-top:2px solid #00f2fe;
+    margin-top:60px;
+}
+.profile-menu{
+position:relative;
+margin-left:15px;
+}
+
+.profile-icon{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid #00f2fe;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:#1b2c34;
+border:1px solid #00f2fe;
+border-radius:10px;
+padding:10px;
+width:160px;
+text-align:center;
+}
+
+.dropdown p{
+margin-bottom:10px;
+color:#00f2fe;
+font-weight:600;
+}
+
+.dropdown button{
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#00f2fe;
+color:black;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 AI Pest Risk</div>
+
+<nav class="nav-menu">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="analytics.html">Analytics</a>
+
+<a href="weather.html">Weather</a>
+<a href="model.html">Model Info</a>
+<a href="about.html">About</a>
+
+<!-- USER PROFILE -->
+<div id="userProfile" class="profile-menu" style="display:none;">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="profile-icon"
+onclick="toggleMenu()">
+
+<div id="dropdownMenu" class="dropdown">
+
+<p id="usernameDisplay"></p>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+<div class="section">
+<div class="card">
+
+<h2 style="color:#00f2fe;">🌍 Advanced NASA Weather Data Analysis</h2>
+<p>Fetch latest weather data dynamically.</p>
+
+<input type="number" id="lat" placeholder="Latitude" step="any">
+<input type="number" id="lon" placeholder="Longitude" step="any">
+
+<select id="dayRange">
+    <option value="7">Last 7 Days</option>
+    <option value="15">Last 15 Days</option>
+    <option value="30">Last 30 Days</option>
+</select>
+
+<button onclick="fetchWeather()">Fetch Weather</button>
+
+<div id="info" style="margin-top:20px;"></div>
+
+<canvas id="windChart"></canvas>
+<canvas id="pressureChart"></canvas>
+<canvas id="dewChart"></canvas>
+
+</div>
+</div>
+
+<footer>
+    <p>© 2026 AI Pest Risk Intelligence System</p>
+</footer>
+
+<script>
+
+let charts=[];
+
+async function fetchWeather(){
+
+    const lat=document.getElementById("lat").value;
+    const lon=document.getElementById("lon").value;
+    const days=parseInt(document.getElementById("dayRange").value);
+
+    if(!lat || !lon){
+        alert("Please enter Latitude and Longitude");
+        return;
+    }
+
+    const today=new Date();
+    const pastDate=new Date();
+    pastDate.setDate(today.getDate()-(days-1));
+
+    function formatAPIDate(date){
+        const y=date.getFullYear();
+        const m=String(date.getMonth()+1).padStart(2,'0');
+        const d=String(date.getDate()).padStart(2,'0');
+        return `${y}${m}${d}`;
+    }
+
+    function formatDisplayDate(dateString){
+        return `${dateString.slice(0,4)}-${dateString.slice(4,6)}-${dateString.slice(6,8)}`;
+    }
+
+    const startDate=formatAPIDate(pastDate);
+    const endDate=formatAPIDate(today);
+
+    document.getElementById("info").innerHTML=`
+        <p><strong>Latitude:</strong> ${lat}</p>
+        <p><strong>Longitude:</strong> ${lon}</p>
+        <p><strong>Date Range:</strong> ${formatDisplayDate(startDate)} to ${formatDisplayDate(endDate)}</p>
+    `;
+
+    const url=`https://power.larc.nasa.gov/api/temporal/daily/point?latitude=${lat}&longitude=${lon}&start=${startDate}&end=${endDate}&parameters=WS2M,PS,T2MDEW,CLOUD_AMT&community=AG&format=JSON`;
+
+    try{
+
+        const response=await fetch(url);
+        const result=await response.json();
+        const parameters=result.properties.parameter;
+
+        const rawDates=Object.keys(parameters.WS2M);
+        const dates=rawDates.map(d=>formatDisplayDate(d));
+
+        const wind=Object.values(parameters.WS2M).map(v=>v<0?null:v);
+        const pressure=Object.values(parameters.PS).map(v=>(v<0||v===-999||v===-9999)?null:v);
+        const dew=Object.values(parameters.T2MDEW).map(v=>v<-100?null:v);
+        const cloud=Object.values(parameters.CLOUD_AMT).map(v=>v<0?null:v);
+
+        charts.forEach(c=>c.destroy());
+        charts=[];
+
+        charts.push(createChart("windChart","Wind Speed (m/s)",dates,wind,"#00f2fe"));
+        charts.push(createChart("pressureChart","Surface Pressure (kPa)",dates,pressure,"#a18cd1"));
+        charts.push(createChart("dewChart","Dew Point (°C)",dates,dew,"#43e97b"));
+        charts.push(createChart("cloudChart","Cloud Cover (%)",dates,cloud,"#f093fb"));
+
+    }catch(error){
+        alert("Error fetching weather data. Please try again.");
+    }
+}
+
+function createChart(id,label,labels,data,color){
+
+    return new Chart(document.getElementById(id),{
+        type:'line',
+        data:{
+            labels:labels,
+            datasets:[{
+                label:label,
+                data:data,
+                borderColor:color,
+                backgroundColor:color,
+                tension:0.4,
+                fill:false
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{labels:{color:"white"}}
+            },
+            scales:{
+                x:{ticks:{color:"white"}},
+                y:{ticks:{color:"white"}}
+            }
+        }
+    });
+}
+async function checkLogin(){
+
+const res = await fetch("https://aipestprediction.onrender.com/check-login",{
+credentials:"include"
+})
+
+const data = await res.json()
+
+if(data.logged_in){
+
+document.getElementById("loginBtn").style.display="none"
+document.getElementById("signupBtn").style.display="none"
+
+document.getElementById("userProfile").style.display="block"
+
+document.getElementById("usernameDisplay").innerText =
+"👤 " + data.user
+
+}
+
+}
+
+checkLogin()
+
+
+function toggleMenu(){
+
+const menu = document.getElementById("dropdownMenu")
+
+menu.style.display =
+menu.style.display === "block" ? "none" : "block"
+
+}
+
+
+async function logout(){
+
+await fetch("https://aipestprediction.onrender.com/logout",{
+credentials:"include"
+})
+
+window.location="login.html"
+
+}
+
+
+</script>
+
+</body>
+</html>

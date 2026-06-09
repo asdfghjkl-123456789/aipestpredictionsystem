@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+requests
+pandas
+numpy
+joblib
+scikit-learn
+xgboost
+flask
+flask-cors
+werkzeug
+gunicorn

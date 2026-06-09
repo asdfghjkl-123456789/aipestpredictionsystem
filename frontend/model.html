@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Information - AI Pest Risk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid #00f2fe;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #00f2fe;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f2fe;
+}
+
+.auth-btn {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #00f2fe;
+}
+
+.auth-btn:hover {
+    background: #00f2fe;
+    color: black;
+}
+
+/* ===== SECTION ===== */
+.section {
+    padding: 60px 8%;
+}
+
+/* ===== CARD ===== */
+.model-card {
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #00f2fe;
+    margin-bottom: 40px;
+}
+
+.model-card h2 {
+    color: #00f2fe;
+    margin-bottom: 15px;
+}
+
+.model-card p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #0b0c10;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 2px solid #00f2fe;
+    margin-top: 60px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 14px;
+}
+.profile-menu{
+position:relative;
+margin-left:15px;
+}
+
+.profile-icon{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid #00f2fe;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:#1b2c34;
+border:1px solid #00f2fe;
+border-radius:10px;
+padding:10px;
+width:160px;
+text-align:center;
+}
+
+.dropdown p{
+margin-bottom:10px;
+color:#00f2fe;
+font-weight:600;
+}
+
+.dropdown button{
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#00f2fe;
+color:black;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">🌾 AI Pest Risk</div>
+
+<nav class="nav-menu">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="analytics.html">Analytics</a>
+
+<a href="weather.html">Weather</a>
+<a href="model.html">Model Info</a>
+<a href="about.html">About</a>
+
+<!-- USER PROFILE (AFTER CONTACT ✅) -->
+<div id="userProfile" class="profile-menu" style="display:none;">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="profile-icon"
+onclick="toggleMenu()">
+
+<div id="dropdownMenu" class="dropdown">
+
+<p id="usernameDisplay"></p>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+<div class="section">
+
+<div class="model-card">
+    <h2>🤖 Overview of the AI Pest Risk Prediction Model</h2>
+    <p>
+        The AI Pest Risk Prediction Model is a machine learning-based system developed 
+        to analyze environmental and climatic factors that influence pest outbreaks 
+        in agricultural regions. The model uses weather parameters such as temperature, 
+        humidity, rainfall, and solar radiation to determine the probability of pest 
+        infestation in a given location.
+    </p>
+    <p>
+        By integrating real-time weather data with trained predictive algorithms, 
+        the system provides early risk classification categorized into LOW, MEDIUM, 
+        or HIGH risk levels. This enables proactive agricultural decision-making.
+    </p>
+</div>
+
+<div class="model-card">
+    <h2>📊 Input Features Used in the Model</h2>
+    <p>
+        The model considers critical environmental parameters that directly affect 
+        pest growth and reproduction cycles:
+    </p>
+    <p><strong>• Temperature:</strong> Influences pest metabolism and reproduction rate.</p>
+    <p><strong>• Humidity:</strong> High humidity often accelerates fungal and insect activity.</p>
+    <p><strong>• Rainfall:</strong> Moisture conditions impact pest breeding environments.</p>
+    <p><strong>• Solar Radiation:</strong> Affects crop stress levels and pest survival.</p>
+</div>
+
+<div class="model-card">
+    <h2>⚙️ Model Working Mechanism</h2>
+    <p>
+        The prediction pipeline works in the following stages:
+    </p>
+    <p>
+        1. The system collects latitude and longitude from the user.  
+        2. Real-time weather data is fetched via API integration.  
+        3. Weather features are preprocessed and normalized.  
+        4. The trained machine learning model processes these inputs.  
+        5. A classification output (LOW / MEDIUM / HIGH) is generated.  
+        6. A confidence score is calculated based on model probability output.
+    </p>
+    <p>
+        The backend model may use supervised classification techniques such as 
+        Random Forest, Support Vector Machine (SVM), or Gradient Boosting depending 
+        on the trained configuration.
+    </p>
+</div>
+
+<div class="model-card">
+    <h2>🌾 Why This Model is Useful</h2>
+    <p>
+        Pest infestations cause significant economic losses in agriculture worldwide. 
+        Traditional pest detection methods rely heavily on manual inspection, which 
+        is time-consuming and reactive rather than preventive.
+    </p>
+    <p>
+        This AI-based system enables early detection of potential risk conditions, 
+        helping farmers take preventive measures such as controlled pesticide 
+        application, irrigation management, and crop monitoring before large-scale 
+        damage occurs.
+    </p>
+</div>
+
+<div class="model-card">
+    <h2>🎯 Benefits to Users</h2>
+    <p><strong>✔ Early Warning System:</strong> Prevent crop damage before outbreak.</p>
+    <p><strong>✔ Data-Driven Decisions:</strong> Scientific approach instead of guesswork.</p>
+    <p><strong>✔ Cost Reduction:</strong> Optimized pesticide usage.</p>
+    <p><strong>✔ Sustainable Farming:</strong> Promotes efficient resource utilization.</p>
+    <p><strong>✔ Live Insights:</strong> Instant analysis based on live weather data.</p>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 AI Pest Risk Intelligence System | Machine Learning-Based Agricultural Risk Forecasting</p>
+</footer>
+<script>
+
+async function checkLogin(){
+
+const res = await fetch("https://aipestprediction.onrender.com/check-login",{
+credentials:"include"
+})
+
+const data = await res.json()
+
+if(data.logged_in){
+
+document.getElementById("loginBtn").style.display="none"
+document.getElementById("signupBtn").style.display="none"
+
+document.getElementById("userProfile").style.display="block"
+
+document.getElementById("usernameDisplay").innerText =
+"👤 " + data.user
+
+}
+
+}
+
+checkLogin()
+
+
+function toggleMenu(){
+
+const menu = document.getElementById("dropdownMenu")
+
+menu.style.display =
+menu.style.display === "block" ? "none" : "block"
+
+}
+
+
+async function logout(){
+
+await fetch("https://aipestprediction.onrender.com/logout",{
+credentials:"include"
+})
+
+window.location="login.html"
+
+}
+
+fetch("https://aipestprediction.onrender.com/check-login", {
+    credentials: "include"
+})
+.then(res => res.json())
+.then(data => {
+
+    const nav = document.getElementById("navbar")
+
+    if (data.logged_in) {
+        nav.innerHTML += `
+            <span style="margin-left:15px;">👤 ${data.email}</span>
+            <a href="#" onclick="logout()">Logout</a>
+        `
+    } else {
+        nav.innerHTML += `
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        `
+    }
+
+})
+
+function logout(){
+    fetch("https://aipestprediction.onrender.com/logout", {
+        credentials:"include"
+    })
+    .then(()=>location.reload())
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - AI Pest Risk</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  min-height:100vh;
+}
+
+header{
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  padding:15px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid #00f2fe;
+}
+
+.logo{font-size:22px;font-weight:700;color:#00f2fe;}
+
+nav a{
+  color:white;text-decoration:none;margin:0 12px;
+  transition:color 0.2s;
+}
+nav a:hover{color:#00f2fe;}
+
+.container{
+  display:flex;justify-content:center;align-items:center;
+  min-height:80vh;padding:30px 15px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:20px;
+  border:2px solid #00f2fe;
+  width:100%;max-width:380px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,242,254,0.15);
+}
+
+.card h2{color:#00f2fe;margin-bottom:20px;font-size:26px;}
+
+.input-group{position:relative;margin:10px 0;}
+
+.input-group input{
+  width:100%;padding:13px 15px;
+  border-radius:10px;border:2px solid transparent;
+  background:rgba(255,255,255,0.12);
+  color:white;font-size:14px;outline:none;
+  transition:border-color 0.3s, background 0.3s;
+}
+.input-group input::placeholder{color:rgba(255,255,255,0.5);}
+.input-group input:focus{
+  border-color:#00f2fe;
+  background:rgba(0,242,254,0.08);
+}
+
+button{
+  width:100%;padding:13px;border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#00f2fe,#a18cd1);
+  font-weight:700;font-size:15px;
+  cursor:pointer;margin-top:15px;
+  color:#0f2027;
+  transition:transform 0.2s, box-shadow 0.2s;
+  letter-spacing:0.5px;
+}
+button:hover{transform:scale(1.04);box-shadow:0 4px 20px rgba(0,242,254,0.4);}
+button:active{transform:scale(0.98);}
+
+.msg{
+  margin-top:14px;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:13px;
+  display:none;
+}
+.msg.error{background:rgba(255,80,80,0.2);border:1px solid #ff5050;color:#ffaaaa;}
+.msg.success{background:rgba(0,242,100,0.15);border:1px solid #00f264;color:#aaffe0;}
+
+.link-text{margin-top:18px;font-size:13px;color:rgba(255,255,255,0.7);}
+.link-text a{color:#00f2fe;text-decoration:none;font-weight:600;}
+.link-text a:hover{text-decoration:underline;}
+
+footer{
+  background:#0b0c10;padding:20px;text-align:center;
+  border-top:2px solid #00f2fe;
+  font-size:13px;color:rgba(255,255,255,0.5);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌾 AI Pest Risk</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Create Account</h2>
+
+    <div class="input-group">
+      <input type="text" id="fullname" placeholder="Full Name" autocomplete="name">
+    </div>
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Email" autocomplete="email">
+    </div>
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Password (min 6 chars)" autocomplete="new-password">
+    </div>
+
+    <button onclick="signup()">Sign Up</button>
+
+    <div class="msg" id="msg"></div>
+
+    <p class="link-text">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 AI Pest Risk Intelligence System</p>
+</footer>
+
+<script>
+function showMsg(text, type){
+  const el = document.getElementById("msg");
+  el.textContent = text;
+  el.className = "msg " + type;
+  el.style.display = "block";
+}
+
+async function signup(){
+  const fullname = document.getElementById("fullname").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!fullname || !email || !password){
+    showMsg("⚠️ Fill all fields", "error");
+    return;
+  }
+
+  try{
+    const res = await fetch("https://aipestprediction.onrender.com/signup", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ fullname, email, password })
+    });
+
+    const data = await res.json();
+
+    if(data.status === "success"){
+      showMsg("✅ Account created! Redirecting...", "success");
+      setTimeout(()=>window.location="login.html",1500);
+    } else {
+      showMsg(data.message, "error");
+    }
+
+  } catch(err){
+    showMsg("❌ Server error", "error");
+  }
+}
+</script>
+
+</body>
+</html>

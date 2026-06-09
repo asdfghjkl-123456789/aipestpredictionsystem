@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Pest Risk Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 80;
+    border-bottom: 2px solid #00f2fe;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #00f2fe;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00f2fe;
+}
+
+.auth-btn {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #00f2fe;
+}
+
+.auth-btn:hover {
+    background: #00f2fe;
+    color: black;
+}
+
+/* ===== SECTION ===== */
+.section {
+    padding: 60px 8%;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    border: 2px solid #00f2fe;
+}
+
+.info-box h2 {
+    color: #00f2fe;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    margin-bottom: 8px;
+    color: #ddd;
+}
+
+/* ===== FORM ===== */
+.form-card {
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.form-card:hover {
+    border: 2px solid #00f2fe;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    background: #1c1f26;
+    color: white;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00f2fe;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px;
+    width: 100%;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00f2fe, #a18cd1);
+    color: black;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== RESULT ===== */
+.result-box {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    display: none;
+    border: 2px solid #00f2fe;
+}
+
+.high { color: red; font-weight: bold; }
+.medium { color: orange; font-weight: bold; }
+.low { color: lightgreen; font-weight: bold; }
+
+/* ===== FOOTER ===== */
+footer {
+    background: #0b0c10;
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 2px solid #00f2fe;
+    margin-top: 80px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+    .top-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== STICKY PREDICTOR BOX ===== */
+.form-card {
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+
+    position: sticky;
+    top: 90px;   /* Adjust depending on header height */
+    height: fit-content;
+}
+
+.form-card:hover {
+    border: 2px solid #00f2fe;
+}
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.profile-menu {
+    margin-left: auto; /* pushes profile to the far right */
+}
+
+.profile-icon{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:2px solid #00f2fe;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:#1b2c34;
+border:1px solid #00f2fe;
+border-radius:10px;
+padding:10px;
+width:160px;
+text-align:center;
+}
+
+.dropdown p{
+margin-bottom:10px;
+color:#00f2fe;
+font-weight:600;
+}
+
+.dropdown button{
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#00f2fe;
+color:black;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 AI Pest Risk</div>
+
+<nav class="nav-menu">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="analytics.html">Analytics</a>
+
+<a href="weather.html">Weather</a>
+<a href="model.html">Model Info</a>
+<a href="about.html">About</a>
+
+<!-- LOGIN BUTTON -->
+<a id="loginBtn" href="login.html" class="auth-btn">Login</a>
+
+<!-- SIGNUP BUTTON -->
+<a id="signupBtn" href="signup.html" class="auth-btn">Sign Up</a>
+
+<!-- USER PROFILE -->
+<div id="userProfile" class="profile-menu" style="display:none;">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="profile-icon"
+onclick="toggleMenu()">
+
+<div id="dropdownMenu" class="dropdown">
+
+<p id="usernameDisplay"></p>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+<div class="section">
+
+    <div class="top-grid">
+
+        <!-- LEFT SIDE : STEPS -->
+        <div class="info-box">
+            <h2>📌 How To Use The Pest Prediction System</h2>
+
+            <p><strong>Step 1:</strong> Enter the Latitude of your agricultural location.</p>
+            <p><strong>Step 2:</strong> Enter the Longitude of your agricultural location.</p>
+            <p><strong>Step 3:</strong> Click on Predict Pest Risk.</p>
+            <p><strong>Step 4:</strong> Real-time weather data is fetched automatically.</p>
+            <p><strong>Step 5:</strong> AI model processes environmental parameters.</p>
+            <p><strong>Step 6:</strong> Pest risk level and confidence score are displayed.</p>
+
+            <br><br>
+
+            <h2>📊 Prediction Output Includes</h2>
+            <p>Latitude and Longitude</p>
+            <p>Detected Location Address</p>
+            <p>Temperature, Humidity, Rainfall, Solar Radiation</p>
+            <p>Pest Risk Level Classification</p>
+            <p>Prediction Confidence Percentage</p>
+        </div>
+
+        <!-- RIGHT SIDE : PREDICTOR -->
+        <div class="form-card">
+            <h2 style="color:#00f2fe;">🔍 Pest Risk Prediction</h2>
+
+            <form id="predictForm">
+                <label>Latitude</label>
+                <input type="number" step="any" id="lat" required>
+
+                <label>Longitude</label>
+                <input type="number" step="any" id="lon" required>
+
+                <button type="submit">Predict Pest Risk</button>
+            </form>
+            <div id="map" style="height:400px; margin-top:30px; border-radius:15px;"></div>
+        </div>
+
+    </div>
+
+    <!-- RESULT BELOW BOTH -->
+    <div class="result-box" id="resultBox"></div>
+
+
+</div>
+
+<footer>
+    <p>© 2026 AI Pest Risk Intelligence System | ML-Based Agricultural Forecasting</p>
+</footer>
+
+<script>
+
+// ✅ Protect page (redirect if not logged in)
+function protectPage() {
+    const raw = localStorage.getItem("loggedInUser");
+
+    if (!raw) {
+        alert("Please login first");
+        window.location = "login.html";
+    }
+}
+
+let map;
+let marker;
+
+function showMap(lat, lon){
+
+    // If map already exists → remove
+    if(map){
+        map.remove();
+    }
+
+    // Create map
+    map = L.map('map').setView([lat, lon], 10);
+
+    // Add tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Add marker
+    marker = L.marker([lat, lon]).addTo(map)
+        .bindPopup(`📍 Location: ${lat}, ${lon}`)
+        .openPopup();
+}
+
+// ✅ Show profile icon everywhere
+function checkLogin() {
+    const raw = localStorage.getItem("loggedInUser");
+
+    if (raw) {
+        const user = JSON.parse(raw);
+
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("signupBtn").style.display = "none";
+
+        document.getElementById("userProfile").style.display = "block";
+
+        document.getElementById("usernameDisplay").innerText =
+            "👤 " + (user.fullname || user.email);
+    }
+}
+
+// ✅ Toggle dropdown
+function toggleMenu() {
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+}
+
+// ✅ Close dropdown when clicking outside
+document.addEventListener("click", function(e) {
+    const profile = document.getElementById("userProfile");
+    if (profile && !profile.contains(e.target)) {
+        document.getElementById("dropdownMenu").style.display = "none";
+    }
+});
+
+// ✅ Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location = "login.html";
+}
+
+// ✅ Run on page load
+protectPage();
+checkLogin();
+
+
+// ================== YOUR EXISTING PREDICTION CODE ==================
+
+const BASE_URL = "https://aipestprediction.onrender.com";
+
+document.getElementById('predictForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const lat = document.getElementById('lat').value.trim();
+    const lon = document.getElementById('lon').value.trim();
+    const resultBox = document.getElementById('resultBox');
+    showMap(lat, lon);
+
+    if (!lat || !lon) {
+        alert("Please enter both Latitude and Longitude");
+        return;
+    }
+
+    resultBox.style.display = "block";
+    resultBox.innerHTML = "<p>⏳ Connecting to AI Prediction Server...</p>";
+
+    try {
+        const response = await fetch(`${BASE_URL}/predict?lat=${lat}&lon=${lon}`);
+        const data = await response.json();
+
+        let riskClass = "";
+        if(data.risk_level === "HIGH") riskClass = "high";
+        else if(data.risk_level === "MEDIUM") riskClass = "medium";
+        else riskClass = "low";
+
+        localStorage.setItem("pestPredictionData", JSON.stringify(data));
+
+        resultBox.innerHTML = `
+            <h2 style="color:#00f2fe;">Prediction Result</h2>
+
+            <p><strong>Latitude:</strong> ${data.location.latitude}</p>
+            <p><strong>Longitude:</strong> ${data.location.longitude}</p>
+            <p><strong>Address:</strong> ${data.location.name}</p>
+
+            <hr style="margin:15px 0;border:1px solid #00f2fe;">
+
+            <p><strong>Temperature:</strong> ${data.weather_used.temperature}</p>
+            <p><strong>Humidity:</strong> ${data.weather_used.humidity}</p>
+            <p><strong>Rainfall:</strong> ${data.weather_used.rainfall}</p>
+            <p><strong>Solar Radiation:</strong> ${data.weather_used.solar_radiation}</p>
+
+            <hr style="margin:15px 0;border:1px solid #00f2fe;">
+
+            <p><strong>Risk Level:</strong> 
+                <span class="${riskClass}">${data.risk_level}</span>
+            </p>
+
+            <p><strong>Confidence:</strong> ${(data.confidence * 100).toFixed(2)}%</p>
+
+            <br>
+
+            <button onclick="window.location.href='analytics.html'"
+            style="padding:15px 30px;
+                   border:none;
+                   border-radius:30px;
+                   background:linear-gradient(135deg,#00f2fe,#a18cd1);
+                   cursor:pointer;
+                   font-weight:bold;
+                   width:100%;
+                   font-size:18px;">
+            View Analytics
+            </button>
+        `;
+
+    } catch(error) {
+        resultBox.innerHTML = `
+            <p style="color:red;font-weight:bold;">
+                ❌ Unable to connect to backend server.
+            </p>
+            <p>Please ensure app.py is running on port 8000.</p>
+        `;
+    }
+});
+
+</script>
+function goToAnalytics() {
+    window.location.href = "analytics.html";
+}
+
+</body>
+</html>
